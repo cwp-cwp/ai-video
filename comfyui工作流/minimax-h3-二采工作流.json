@@ -1,8 +1,8 @@
 {
   "id": "a37ec4a2-b6a2-4c92-afe8-1dcef0bec8ee",
   "revision": 0,
-  "last_node_id": 158,
-  "last_link_id": 196,
+  "last_node_id": 162,
+  "last_link_id": 205,
   "nodes": [
     {
       "id": 14,
@@ -18,7 +18,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 46,
+      "order": 47,
       "mode": 0,
       "inputs": [
         {
@@ -66,7 +66,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 39,
+      "order": 37,
       "mode": 0,
       "inputs": [
         {
@@ -334,7 +334,7 @@
         "collapsed": false,
         "disabled": false
       },
-      "order": 55,
+      "order": 56,
       "mode": 0,
       "inputs": [
         {
@@ -389,7 +389,7 @@
         "collapsed": false,
         "disabled": false
       },
-      "order": 52,
+      "order": 53,
       "mode": 0,
       "inputs": [
         {
@@ -445,7 +445,7 @@
       "flags": {
         "disabled": false
       },
-      "order": 56,
+      "order": 57,
       "mode": 0,
       "inputs": [
         {
@@ -568,7 +568,7 @@
         "collapsed": false,
         "disabled": false
       },
-      "order": 58,
+      "order": 59,
       "mode": 0,
       "inputs": [
         {
@@ -622,7 +622,7 @@
       "flags": {
         "disabled": false
       },
-      "order": 57,
+      "order": 58,
       "mode": 0,
       "inputs": [
         {
@@ -804,7 +804,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 37,
+      "order": 35,
       "mode": 0,
       "inputs": [
         {
@@ -836,7 +836,8 @@
           "name": "INT",
           "type": "INT",
           "links": [
-            39
+            39,
+            198
           ]
         },
         {
@@ -878,7 +879,7 @@
       "flags": {
         "collapsed": true
       },
-      "order": 35,
+      "order": 34,
       "mode": 0,
       "inputs": [
         {
@@ -1005,52 +1006,6 @@
       "bgcolor": "#fff0"
     },
     {
-      "id": 22,
-      "type": "MiniMaxH3MemoryEfficientSageAttentionPatch",
-      "pos": [
-        -335.04650695765633,
-        5863.122180424934
-      ],
-      "size": [
-        320.323828125,
-        26
-      ],
-      "flags": {
-        "collapsed": false
-      },
-      "order": 38,
-      "mode": 4,
-      "inputs": [
-        {
-          "name": "model",
-          "type": "MODEL",
-          "link": 59
-        }
-      ],
-      "outputs": [
-        {
-          "name": "model",
-          "type": "MODEL",
-          "links": [
-            132
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "MiniMaxH3MemoryEfficientSageAttentionPatch",
-        "cnr_id": "comfyui-kjnodes",
-        "ver": "60cd6bc1870db94c6eeb05fbe455147a8e91c4e9",
-        "aux_id": "kijai/ComfyUI-KJNodes",
-        "ue_properties": {
-          "widget_ue_connectable": {},
-          "version": "7.5.2",
-          "input_ue_unconnectable": {}
-        }
-      },
-      "color": "#2a363b",
-      "bgcolor": "#3f5159"
-    },
-    {
       "id": 8,
       "type": "ResolutionSelector",
       "pos": [
@@ -1099,12 +1054,12 @@
       },
       "widgets_values": [
         "16:9 (Widescreen)",
-        0.2,
+        0.5,
         32
       ],
       "widgets_values_named": {
         "aspect_ratio": "16:9 (Widescreen)",
-        "megapixels": 0.2,
+        "megapixels": 0.5,
         "multiple": 32
       },
       "color": "#233",
@@ -1485,7 +1440,7 @@
         624.0786903735893
       ],
       "flags": {},
-      "order": 45,
+      "order": 46,
       "mode": 0,
       "inputs": [
         {
@@ -1497,6 +1452,12 @@
         {
           "label": "vae",
           "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": null
+        },
+        {
+          "name": "audio_vae",
           "shape": 7,
           "type": "VAE",
           "link": null
@@ -1555,12 +1516,6 @@
             "name": "tiny_vae"
           },
           "link": null
-        },
-        {
-          "name": "audio_vae",
-          "shape": 7,
-          "type": "VAE",
-          "link": null
         }
       ],
       "outputs": [
@@ -1612,8 +1567,8 @@
       "id": 125,
       "type": "ModelAttentionBackend",
       "pos": [
-        -0.886160749478552,
-        5845.294132017381
+        -335.7367503655388,
+        5838.169651387252
       ],
       "size": [
         274.4876932036593,
@@ -1622,13 +1577,13 @@
       "flags": {
         "disabled": false
       },
-      "order": 41,
+      "order": 36,
       "mode": 0,
       "inputs": [
         {
           "name": "model",
           "type": "MODEL",
-          "link": 132
+          "link": 200
         }
       ],
       "outputs": [
@@ -1636,7 +1591,7 @@
           "name": "model",
           "type": "MODEL",
           "links": [
-            131
+            203
           ]
         }
       ],
@@ -1671,7 +1626,7 @@
         475.82399208592363
       ],
       "flags": {},
-      "order": 49,
+      "order": 50,
       "mode": 0,
       "inputs": [
         {
@@ -1741,7 +1696,7 @@
       "flags": {
         "disabled": false
       },
-      "order": 48,
+      "order": 49,
       "mode": 0,
       "inputs": [
         {
@@ -1814,7 +1769,7 @@
       "flags": {
         "disabled": false
       },
-      "order": 47,
+      "order": 48,
       "mode": 0,
       "inputs": [
         {
@@ -2152,20 +2107,29 @@
       "id": 98,
       "type": "MMH3TemporalSplitParams",
       "pos": [
-        851.194413215781,
-        7163.0401685749375
+        846.3090053729741,
+        7161.411678587155
       ],
       "size": [
-        253.24557590447455,
+        272.6294921875,
         108.98027202587855
       ],
       "flags": {
         "collapsed": false,
         "disabled": false
       },
-      "order": 22,
+      "order": 42,
       "mode": 0,
-      "inputs": [],
+      "inputs": [
+        {
+          "name": "chunk_length",
+          "type": "INT",
+          "widget": {
+            "name": "chunk_length"
+          },
+          "link": 199
+        }
+      ],
       "outputs": [
         {
           "name": "temporal_split_param",
@@ -2176,6 +2140,7 @@
           ]
         }
       ],
+      "title": "MMH3 时间分块参数（动态 chunk）",
       "properties": {
         "Node name for S&R": "MMH3TemporalSplitParams",
         "cnr_id": "plaguekind-nodes",
@@ -2188,12 +2153,12 @@
         }
       },
       "widgets_values": [
-        153,
+        204,
         17,
         0.99
       ],
       "widgets_values_named": {
-        "chunk_length": 153,
+        "chunk_length": 204,
         "temporal_overlap": 17,
         "anchor_strength": 0.99
       },
@@ -2212,7 +2177,7 @@
         70.56561305029209
       ],
       "flags": {},
-      "order": 23,
+      "order": 22,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -2252,7 +2217,7 @@
       "flags": {
         "disabled": false
       },
-      "order": 42,
+      "order": 41,
       "mode": 0,
       "inputs": [
         {
@@ -2295,7 +2260,7 @@
       "flags": {
         "disabled": false
       },
-      "order": 54,
+      "order": 55,
       "mode": 0,
       "inputs": [
         {
@@ -2411,7 +2376,7 @@
         58
       ],
       "flags": {},
-      "order": 24,
+      "order": 23,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -2449,8 +2414,8 @@
       "id": 142,
       "type": "Fast Bypasser (rgthree)",
       "pos": [
-        848.3541291531841,
-        7026.440563593792
+        851.6110470082086,
+        6985.729245707343
       ],
       "size": [
         261.4453125,
@@ -2459,13 +2424,13 @@
       "flags": {
         "collapsed": false
       },
-      "order": 36,
+      "order": 44,
       "mode": 0,
       "inputs": [
         {
           "dir": 3,
           "label": "",
-          "name": "MMH3 时间分块参数",
+          "name": "MMH3 时间分块参数（动态 chunk）",
           "type": "*",
           "link": 189
         },
@@ -2504,7 +2469,7 @@
         800.3005484557016
       ],
       "flags": {},
-      "order": 40,
+      "order": 38,
       "mode": 0,
       "inputs": [
         {
@@ -2718,7 +2683,7 @@
         58
       ],
       "flags": {},
-      "order": 25,
+      "order": 24,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -2754,7 +2719,7 @@
         82
       ],
       "flags": {},
-      "order": 26,
+      "order": 25,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -2762,7 +2727,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            59
+            200
           ]
         }
       ],
@@ -2809,7 +2774,7 @@
         326
       ],
       "flags": {},
-      "order": 27,
+      "order": 26,
       "mode": 4,
       "inputs": [],
       "outputs": [
@@ -2864,7 +2829,7 @@
         326
       ],
       "flags": {},
-      "order": 28,
+      "order": 27,
       "mode": 4,
       "inputs": [],
       "outputs": [
@@ -2919,7 +2884,7 @@
         326
       ],
       "flags": {},
-      "order": 29,
+      "order": 28,
       "mode": 4,
       "inputs": [],
       "outputs": [
@@ -2976,7 +2941,7 @@
       "flags": {
         "disabled": false
       },
-      "order": 60,
+      "order": 61,
       "mode": 0,
       "inputs": [
         {
@@ -3064,7 +3029,7 @@
         130
       ],
       "flags": {},
-      "order": 30,
+      "order": 29,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -3117,13 +3082,13 @@
         82
       ],
       "flags": {},
-      "order": 44,
+      "order": 45,
       "mode": 0,
       "inputs": [
         {
           "name": "model",
           "type": "MODEL",
-          "link": 196
+          "link": 204
         }
       ],
       "outputs": [
@@ -3163,7 +3128,7 @@
         58
       ],
       "flags": {},
-      "order": 31,
+      "order": 30,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -3203,7 +3168,7 @@
       "flags": {
         "disabled": false
       },
-      "order": 59,
+      "order": 60,
       "mode": 0,
       "inputs": [
         {
@@ -3341,10 +3306,10 @@
           "hidden": false,
           "params": {
             "score": 12,
-            "filename": "minimax_二采__00001-audio.mp4",
+            "filename": "minimax_二采__00002-audio.mp4",
             "cos_url": "https://rh-images.xiaoyaoyou.com//0bda426bcfea2b97ff263ebac2036b97/output/YZ_H3_二采_00002_p86-audio_pipxz_1788078881.mp4",
-            "workflow": "minimax_二采__00001.png",
-            "fullpath": "/workspace/output/video/自改二采/二采/minimax_二采__00001-audio.mp4",
+            "workflow": "minimax_二采__00002.png",
+            "fullpath": "/workspace/output/video/自改二采/二采/minimax_二采__00002-audio.mp4",
             "format": "video/h264-mp4",
             "subfolder": "video/自改二采/二采",
             "label": "Normal",
@@ -3352,8 +3317,8 @@
             "frame_rate": 24,
             "metadata": {
               "kind": "video",
-              "width": 1216,
-              "height": 704,
+              "width": 1920,
+              "height": 1088,
               "duration": 15.083333333333334,
               "fps": 24,
               "frame_count": 362
@@ -3377,10 +3342,10 @@
           "hidden": false,
           "params": {
             "score": 12,
-            "filename": "minimax_二采__00001-audio.mp4",
+            "filename": "minimax_二采__00002-audio.mp4",
             "cos_url": "https://rh-images.xiaoyaoyou.com//0bda426bcfea2b97ff263ebac2036b97/output/YZ_H3_二采_00002_p86-audio_pipxz_1788078881.mp4",
-            "workflow": "minimax_二采__00001.png",
-            "fullpath": "/workspace/output/video/自改二采/二采/minimax_二采__00001-audio.mp4",
+            "workflow": "minimax_二采__00002.png",
+            "fullpath": "/workspace/output/video/自改二采/二采/minimax_二采__00002-audio.mp4",
             "format": "video/h264-mp4",
             "subfolder": "video/自改二采/二采",
             "label": "Normal",
@@ -3388,8 +3353,8 @@
             "frame_rate": 24,
             "metadata": {
               "kind": "video",
-              "width": 1216,
-              "height": 704,
+              "width": 1920,
+              "height": 1088,
               "duration": 15.083333333333334,
               "fps": 24,
               "frame_count": 362
@@ -3414,7 +3379,7 @@
       "flags": {
         "disabled": false
       },
-      "order": 53,
+      "order": 54,
       "mode": 0,
       "inputs": [
         {
@@ -3552,10 +3517,10 @@
           "hidden": false,
           "params": {
             "score": 12,
-            "filename": "minimax_一采__00001-audio.mp4",
+            "filename": "minimax_一采__00002-audio.mp4",
             "cos_url": "https://rh-images.xiaoyaoyou.com//0bda426bcfea2b97ff263ebac2036b97/output/YZ_H3_二采_00002_p86-audio_pipxz_1788078881.mp4",
-            "workflow": "minimax_一采__00001.png",
-            "fullpath": "/workspace/output/video/自改二采/一采/minimax_一采__00001-audio.mp4",
+            "workflow": "minimax_一采__00002.png",
+            "fullpath": "/workspace/output/video/自改二采/一采/minimax_一采__00002-audio.mp4",
             "format": "video/h264-mp4",
             "subfolder": "video/自改二采/一采",
             "label": "Normal",
@@ -3563,8 +3528,8 @@
             "frame_rate": 24,
             "metadata": {
               "kind": "video",
-              "width": 608,
-              "height": 352,
+              "width": 960,
+              "height": 544,
               "duration": 15.083333333333334,
               "fps": 24,
               "frame_count": 362
@@ -3588,10 +3553,10 @@
           "hidden": false,
           "params": {
             "score": 12,
-            "filename": "minimax_一采__00001-audio.mp4",
+            "filename": "minimax_一采__00002-audio.mp4",
             "cos_url": "https://rh-images.xiaoyaoyou.com//0bda426bcfea2b97ff263ebac2036b97/output/YZ_H3_二采_00002_p86-audio_pipxz_1788078881.mp4",
-            "workflow": "minimax_一采__00001.png",
-            "fullpath": "/workspace/output/video/自改二采/一采/minimax_一采__00001-audio.mp4",
+            "workflow": "minimax_一采__00002.png",
+            "fullpath": "/workspace/output/video/自改二采/一采/minimax_一采__00002-audio.mp4",
             "format": "video/h264-mp4",
             "subfolder": "video/自改二采/一采",
             "label": "Normal",
@@ -3599,8 +3564,8 @@
             "frame_rate": 24,
             "metadata": {
               "kind": "video",
-              "width": 608,
-              "height": 352,
+              "width": 960,
+              "height": 544,
               "duration": 15.083333333333334,
               "fps": 24,
               "frame_count": 362
@@ -3623,7 +3588,7 @@
         46
       ],
       "flags": {},
-      "order": 51,
+      "order": 52,
       "mode": 0,
       "inputs": [
         {
@@ -3668,7 +3633,7 @@
       "flags": {
         "collapsed": false
       },
-      "order": 50,
+      "order": 51,
       "mode": 0,
       "inputs": [
         {
@@ -3708,21 +3673,21 @@
       "id": 21,
       "type": "LoraLoaderModelOnly",
       "pos": [
-        -332.02986637228486,
-        5941.948038061453
+        -35.855028748352865,
+        5828.974130926549
       ],
       "size": [
         307.13980996749547,
         86.21078137891891
       ],
       "flags": {},
-      "order": 43,
+      "order": 40,
       "mode": 0,
       "inputs": [
         {
           "name": "model",
           "type": "MODEL",
-          "link": 131
+          "link": 203
         }
       ],
       "outputs": [
@@ -3730,7 +3695,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            196
+            205
           ]
         }
       ],
@@ -3770,7 +3735,7 @@
         326
       ],
       "flags": {},
-      "order": 32,
+      "order": 31,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -3800,7 +3765,7 @@
           "version": "7.5.2",
           "input_ue_unconnectable": {}
         },
-        "guhaiImageValue": "图片-流萤Q版三视图正脸图.jpeg"
+        "guhaiImageValue": "美猴王_形象图.png"
       },
       "widgets_values": [
         "美猴王_形象图.png",
@@ -3825,7 +3790,7 @@
         326
       ],
       "flags": {},
-      "order": 33,
+      "order": 32,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -3855,7 +3820,7 @@
           "version": "7.5.2",
           "input_ue_unconnectable": {}
         },
-        "guhaiImageValue": "爷日常服装2参考图.png"
+        "guhaiImageValue": "群猴_形象图.png"
       },
       "widgets_values": [
         "群猴_形象图.png",
@@ -3880,7 +3845,7 @@
         326
       ],
       "flags": {},
-      "order": 34,
+      "order": 33,
       "mode": 0,
       "inputs": [],
       "outputs": [
@@ -3910,7 +3875,7 @@
           "version": "7.5.2",
           "input_ue_unconnectable": {}
         },
-        "guhaiImageValue": "椅子2.png"
+        "guhaiImageValue": "水帘洞内_前方.png"
       },
       "widgets_values": [
         "水帘洞内_前方.png",
@@ -3922,6 +3887,135 @@
       },
       "color": "#2a363b",
       "bgcolor": "#3f5159"
+    },
+    {
+      "id": 160,
+      "type": "ComfyMathExpression",
+      "pos": [
+        873.1305985275374,
+        7098.127825800974
+      ],
+      "size": [
+        360,
+        148
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 39,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "a",
+          "name": "values.a",
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": 198
+        },
+        {
+          "name": "values.b",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        },
+        {
+          "name": "values.c",
+          "shape": 7,
+          "type": "FLOAT,INT,BOOLEAN",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": []
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            199
+          ]
+        },
+        {
+          "name": "BOOL",
+          "type": "BOOLEAN",
+          "links": []
+        }
+      ],
+      "title": "动态 chunk（自动二分）",
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression",
+        "cnr_id": "comfy-core",
+        "ver": "0.31.0",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "expression": true
+          },
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "17 * int((a + 50) / 34)"
+      ],
+      "widgets_values_named": {
+        "expression": "17 * int((a + 50) / 34)"
+      },
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 162,
+      "type": "LoraLoaderModelOnly",
+      "pos": [
+        -323.5583305189457,
+        5949.083079226584
+      ],
+      "size": [
+        257.949903388327,
+        82
+      ],
+      "flags": {
+        "collapsed": false,
+        "disabled": false
+      },
+      "order": 43,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "模型",
+          "name": "model",
+          "type": "MODEL",
+          "link": 205
+        }
+      ],
+      "outputs": [
+        {
+          "label": "模型",
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            204
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoaderModelOnly",
+        "cnr_id": "comfy-core",
+        "ver": "0.39.2",
+        "widget_ue_connectable": {}
+      },
+      "widgets_values": [
+        "MysticXXX_MMH3-V1.safetensors",
+        0.35
+      ],
+      "widgets_values_named": {
+        "lora_name": "MysticXXX_MMH3-V1.safetensors",
+        "strength_model": 0.35
+      },
+      "color": "#232",
+      "bgcolor": "#353"
     }
   ],
   "links": [
@@ -3982,14 +4076,6 @@
       "CONDITIONING"
     ],
     [
-      59,
-      20,
-      0,
-      22,
-      0,
-      "MODEL"
-    ],
-    [
       67,
       113,
       0,
@@ -4036,14 +4122,6 @@
       113,
       6,
       "CONDITIONING"
-    ],
-    [
-      106,
-      98,
-      0,
-      113,
-      8,
-      "H3_TEMPORAL_PARAM"
     ],
     [
       107,
@@ -4142,22 +4220,6 @@
       "VAE"
     ],
     [
-      131,
-      125,
-      0,
-      21,
-      0,
-      "MODEL"
-    ],
-    [
-      132,
-      22,
-      0,
-      125,
-      0,
-      "MODEL"
-    ],
-    [
       152,
       126,
       0,
@@ -4246,14 +4308,6 @@
       "H3_TEMPORAL_PARAM"
     ],
     [
-      192,
-      149,
-      1,
-      119,
-      1,
-      "INT"
-    ],
-    [
       193,
       150,
       0,
@@ -4270,10 +4324,58 @@
       "MODEL"
     ],
     [
-      196,
+      106,
+      98,
+      0,
+      113,
+      8,
+      "H3_TEMPORAL_PARAM"
+    ],
+    [
+      199,
+      160,
+      1,
+      98,
+      0,
+      "INT"
+    ],
+    [
+      192,
+      149,
+      1,
+      119,
+      1,
+      "INT"
+    ],
+    [
+      200,
+      20,
+      0,
+      125,
+      0,
+      "MODEL"
+    ],
+    [
+      203,
+      125,
+      0,
       21,
       0,
+      "MODEL"
+    ],
+    [
+      204,
+      162,
+      0,
       156,
+      0,
+      "MODEL"
+    ],
+    [
+      205,
+      21,
+      0,
+      162,
       0,
       "MODEL"
     ],
@@ -4324,6 +4426,14 @@
       118,
       3,
       "FLOAT"
+    ],
+    [
+      198,
+      40,
+      1,
+      160,
+      0,
+      "INT"
     ],
     [
       8,
@@ -4539,10 +4649,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.5546113064953239,
+      "scale": 0.6100724371448569,
       "offset": [
-        904.8870051128031,
-        -5417.157001417969
+        908.5617327007311,
+        -5493.749325501166
       ]
     },
     "anomalous_hashes": {},

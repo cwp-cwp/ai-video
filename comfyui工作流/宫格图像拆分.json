@@ -1,0 +1,43 @@
+{
+  "1": {
+    "inputs": {
+      "image": "ChatGPT Image 2026年5月28日 11_55_47.png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "加载图像"
+    }
+  },
+  "2": {
+    "inputs": {
+      "保存目录": "output",
+      "水平张数": 5,
+      "垂直张数": 5,
+      "移除画布边缘": false,
+      "移除描边": 0,
+      "文件名前缀": "xixi_",
+      "保存格式": "PNG",
+      "图像": [
+        "1",
+        0
+      ]
+    },
+    "class_type": "GuHaiAutoImageSplit",
+    "_meta": {
+      "title": "孤海自动分割图像"
+    }
+  },
+  "3": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "2",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图像"
+    }
+  }
+}

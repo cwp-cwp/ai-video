@@ -145,7 +145,7 @@ createTime, updateTime, deleted
 | GET | `/asset/character/list/{projectId}`（可选 `?keyword=`） |
 | GET | `/asset/character/list-all`（当前用户全部） |
 | POST | `/asset/character/create` |
-| PUT | `/asset/character/update/{id}` |
+| PUT | `/asset/character/update` | body 带 `id`（不带路径参数，写 `update/{id}` 会 404/500） |
 | DELETE | `/asset/character/delete/{id}` |
 
 创建体：
@@ -165,7 +165,7 @@ imagePrompt, imageUrl, threeViewImageUrl, modelUrl, referenceCount, sortOrder, i
 |---|---|
 | GET | `/asset/scene/list/{projectId}` |
 | POST | `/asset/scene/create` |
-| PUT | `/asset/scene/update/{id}` |
+| PUT | `/asset/scene/update` | body 带 `id`（不带路径参数，写 `update/{id}` 会 404/500） |
 | DELETE | `/asset/scene/delete/{id}` |
 
 创建体：
@@ -193,7 +193,7 @@ referenceImageUrl, modelUrl, referenceCount, sortOrder, workflow, imageMode`
 |---|---|
 | GET | `/asset/prop/list/{projectId}` |
 | POST | `/asset/prop/create` |
-| PUT | `/asset/prop/update/{id}` |
+| PUT | `/asset/prop/update` | body 带 `id`（不带路径参数，写 `update/{id}` 会 404/500） |
 | DELETE | `/asset/prop/delete/{id}` |
 
 创建体：
@@ -240,6 +240,7 @@ imagePrompt, imageUrl, referenceImageUrl, modelUrl, referenceCount, sortOrder`
 | PUT | `/storyboard/save/{projectId}` | StoryboardData（**整包覆盖**） |
 | GET | `/storyboard/running-tasks/{projectId}` | 找回在跑的任务 |
 | POST | `/storyboard/batch-optimize-dialogue/{projectId}` | 批量精修台词标点与 action（异步） |
+| POST | `/storyboard/optimize-shots/batch/{projectId}` | 批量单镜头优化（异步，逐镜头 LLM，带上下镜头连贯性控制，同时生成每镜 `openingState`/`closingState` 交接字段）。body 可选：**不传 = 优化全部分镜**（全片基线优化的默认用法）；传 `[shotIndex,...]`（0 基索引数组）= **只优化指定镜头**（用户点名优化某几个分镜时必传，如 `[3]` 只优化第 4 镜）。**会直接改写服务端分镜，用户精修过的项目慎用整批** |
 | POST | `/storyboard/change-prompt-language/{projectId}` | `{language,shotIndices}`，只翻译 `<d>` 里的台词 |
 
 ### StoryboardData
@@ -250,7 +251,9 @@ imagePrompt, imageUrl, referenceImageUrl, modelUrl, referenceCount, sortOrder`
   "summary": "一句话概括",
   "shots": [{
     "shotNumber": 1,
+    "openingState": "镜头起始状态（单镜头优化生成；平台生成为空）",
     "description": "画面里发生什么（可拍摄的可见内容）",
+    "closingState": "镜头收尾状态（单镜头优化生成；平台生成为空）",
     "shotType": "大远景|远景|全景|中景|中近景|近景|特写|大特写",
     "cameraMovement": "固定|推|拉|摇|移|跟|升降",
     "characters": ["角色名"],
@@ -263,8 +266,8 @@ imagePrompt, imageUrl, referenceImageUrl, modelUrl, referenceCount, sortOrder`
     "selectedSceneView": "wideangle|front|right|back|left|panorama",
     "firstFramePrompt": "",
     "videoPrompt": "",
-    "msrVideoPrompt": "",
-    "msrGlobalPrompt": "",
+    "msrVideoPrompt": "",   // 旧工作流遗留字段，只为兼容保留——不读不写
+    "msrGlobalPrompt": "",  // 同上
     "h3VideoPrompt": "",
     "characterAssetIds": [55],
     "sceneAssetId": 271,
@@ -280,8 +283,8 @@ imagePrompt, imageUrl, referenceImageUrl, modelUrl, referenceCount, sortOrder`
     "videoWorkflow": "",
     "seed": 0,
     "staging": {"segments": [
-      {"fromSec":0,"toSec":2.5,"shotType":"","camera":"",
-       "chars":[{"name":"","facing":"","gaze":"","distance":""}]}
+      {"fromSec":0,"toSec":2,"shotType":"","camera":"","cameraMove":"","sound":"","endState":"",
+       "chars":[{"name":"","screenPos":"","facing":"","facingChange":"","action":"","expression":""}]}
     ]},
     "storyboardSketchUrl": "",
     "storyboardSketchPrompt": ""
@@ -316,12 +319,28 @@ imagePrompt, imageUrl, referenceImageUrl, modelUrl, referenceCount, sortOrder`
 产物写入 `shots[i].staging.segments[]`：
 
 ```json
-{"fromSec":0,"toSec":2.5,"shotType":"中景",
- "camera":"侧后方 45°，齐腰机位略仰",
- "chars":[{"name":"林夕","facing":"朝向画左，身体侧对镜头","gaze":"看向画外右侧","distance":"距镜头 3 米"}]}
+{"fromSec":0,"toSec":2,"shotType":"中景",
+ "camera":"正面平视居中","cameraMove":"缓慢推近",
+ "sound":"环境底噪，远处电动车","endState":"指尖停在表盖上",
+ "chars":[{"name":"林夕","screenPos":"画面中·中景","facing":"面向镜头","facingChange":"","action":"站定，左手捏怀表","expression":"平静"}]}
 ```
 
-> 没有独立保存接口，调度结果**通过 `/storyboard/save` 落库**。
+字段说明（`cameraMove/sound/endState/chars[].expression` 与 `chars[].screenPos/facingChange/action`
+均为可选，老数据没有也能跑；改了字段要生效需重跑该镜提示词）：
+
+| 字段 | 填什么 |
+|---|---|
+| `fromSec`/`toSec` | **切镜即分段**：固定机位 1 段、有切镜/正反打才拆多段；同一机位内人物大的动作/位移/转身变化可加拆一段；无缝铺满 [0, duration] |
+| `camera` / `cameraMove` | 机位在哪 / 这段镜头怎么动（固定/缓慢推近/左横移跟随） |
+| `sound` | 该段具体声源（表盖咔声/脚步渐近）；故意静默写 `silent`；台词不写这里 |
+| `endState` | **仅最后一段填写**：本分镜结束时的锁定状态（`指尖停在表盖上`），供下一分镜衔接 |
+| `chars[].screenPos` | 画面左/中/右·前/中/后景 |
+| `chars[].facing` / `facingChange` | 相对镜头朝向 / 段内转身（`面向镜头→背对镜头`） |
+| `chars[].action` | 只写这几秒内的动作（含接触方式与落点），不复述整镜 |
+| `chars[].expression` | 表情路径（`平静→眉头收紧→愕然`），写变化，禁结论词 |
+
+> 没有独立保存接口，调度结果**通过 `/storyboard/save` 落库**（agent 手改 staging 同样走 save，
+> 见 `steps/07-场面调度.md` 7.2「agent 手改调度规程」）。
 > body 是**镜头下标数组（0 起）**，不是 shotNumber。
 
 ---
@@ -336,7 +355,7 @@ imagePrompt, imageUrl, referenceImageUrl, modelUrl, referenceCount, sortOrder`
 
 产物写在 `shots[i].h3VideoPrompt`（H3 结构化英文格式：`subject_definitions` / `summary` /
 `retention_analysis` / `detailed_description` / `overall_soundscape` / `non_diegetic_music`）。
-`msrVideoPrompt` 在部分工作流下为空，**以 `h3VideoPrompt` 为准**。
+提示词以 `h3VideoPrompt` 为准（系统仅 H3 工作流）。
 
 > 同样没有独立保存接口，结果通过 `/storyboard/save` 落库。
 
@@ -364,19 +383,15 @@ imagePrompt, imageUrl, referenceImageUrl, modelUrl, referenceCount, sortOrder`
 | `h3_ercai` | 二采 | 对话/情绪/细节，画质最好、最慢 |
 | `h3_wuxi` | 武戏 | 动作/打斗 |
 
-### 分辨率档位 `megapixels`（16:9 时）
+### 分辨率档位 `megapixels`
 
-| 档位 | 分辨率 | 用途 |
+skill 出片**只用 0.2**：
+
+| 档位 | 分辨率 | 说明 |
 |---|---|---|
-| 0.2 | 608×352 | **抽卡/快速验证（首选，最快）** |
-| 0.4 | 864×480 | 草稿（比 0.2 慢，判断构图不需要） |
-| 0.5 / 0.6 | 960×544 / 1056×608 | 中间档 |
-| 0.7 | 1152×640 | 平衡 |
-| 1.0 | 1376×768 | 接近原生 |
-| 2.0 | 1920×1088 | 高清（显存吃紧） |
+| 0.2 | 608×352 | **唯一使用档位：验证构图/动作/表演，最快** |
 
-> 平台允许 0.1–4.0（步长 0.1），超出会被拦下回退默认。不做后期超分，要高清就换档重出。
-> **抽卡一律 0.2**：判断构图/动作/表演对不对，0.2 与 0.4 结论一样，但快得多。
+> 平台允许 0.1–4.0（步长 0.1），超出会被拦下回退默认。其他档位是用户手动环节，skill 不使用。
 
 ---
 
@@ -405,7 +420,7 @@ imagePrompt, imageUrl, referenceImageUrl, modelUrl, referenceCount, sortOrder`
 | 对白克隆 | `/storyboard/voice-task/{taskId}` |
 
 - `status` 出现 `running` / `processing` 都算在跑，终态是 `completed` / `failed`
-- 轮询间隔 6–10 秒；剧本/分镜 2–15 分钟，单镜视频 ~2 分钟（0.2 档）/ 2.5–3.5 分钟（0.4 档）
+- 轮询间隔 6–10 秒；剧本/分镜 2–15 分钟，单镜视频（0.2 档）约 2 分钟
 - 批量任务有一个总 taskId，内部串行；**判定完成要同时看总任务 + 逐镜状态 + ComfyUI 队列**
 
 ---

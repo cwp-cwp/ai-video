@@ -215,10 +215,18 @@ def _strip_meta(desc):
     return s.strip()
 
 
-def _action_units(desc):
-    """粗估可读动作数：按标点切分，长度≥3 的片段算一个动作单元"""
-    segs = [x.strip() for x in re.split(r"[，,。；;！!？?]", _strip_meta(desc)) if x.strip()]
-    return max(1, len([x for x in segs if len(x) >= 3]))
+def _action_units(desc, characters=None):
+    """粗估动作链数：按句号/分号/叹号/问号切分后，数「以角色名开头的段」——
+    每个角色发起一条动作链（同人的连续小动作在一段里算一条）；环境/道具段
+    （炭火、铜柱）、代词段（他/她）不算。characters 为空时退化为数全部段。"""
+    text = _strip_meta(desc)
+    segs = [x.strip() for x in re.split(r"[。；;！!？?]", text) if x.strip()]
+    if not segs:
+        return 1
+    names = [n for n in (characters or []) if n]
+    if not names:
+        return max(1, len(segs))
+    return max(1, sum(1 for seg in segs if any(seg.startswith(n) for n in names)))
 
 
 def _disp_width(s):
@@ -329,11 +337,11 @@ def audit_storyboard(base, project_id, data, target=None):
 
         # ---------- P1：动作量 ----------
         if desc and dur > 0:
-            units = _action_units(desc)
+            units = _action_units(desc, s.get("characters"))
             if units / dur > ACTION_PER_SEC:
                 add("P1", no, "description",
                     "%d 个动作塞进 %.0f 秒（%.1f 个/秒），生成时会被压扁" % (units, dur, units / dur),
-                    "删无功能动作 / 合并 / 拆镜，别靠加时长硬塞")
+                    "优先拆镜（秒数并入相邻镜）；确有冗余才删无功能动作——不要把详细描述删成白描")
 
         # ---------- P1：可拍性 ----------
         hit = [w for w in ABSTRACT_WORDS if w in desc]
@@ -346,12 +354,92 @@ def audit_storyboard(base, project_id, data, target=None):
                 "外化成动作或表情")
 
         # ---------- P2：建议 ----------
+        # 代词没有先行词：调度/提示词逐镜独立生成，会把动作安错人
+        pronouns = [m.group(0) for m in re.finditer(r"(?<!其)[他她它]", desc)]
+        if pronouns:
+            add("P2", no, "description",
+                "描述里有代词「%s」×%d —— 改用具体人名" % (pronouns[0], len(pronouns)),
+                "把「他/她」换成角色名，每个动作都点名主语")
         if stype in CLOSE_TYPES and not s.get("characters"):
             add("P2", no, "characters", "「%s」是近景类却没有角色，确认是空镜还是漏填" % stype, "空镜删角色，漏填补角色")
+        # 描述里出现的人物名，必须挂进 characters，否则该角色无参考图（随机脸/不出现在画面）
+        asset_char_names = assets["characters"] if assets else ()
+        unlinked = [n for n in asset_char_names if n in desc and n not in (s.get("characters") or [])]
+        if unlinked:
+            add("P2", no, "characters",
+                "描述提到「%s」但未关联 —— 该角色无参考图，会变随机脸" % "、".join(unlinked),
+                "补进 characters/characterAssetIds；资产缺失则先 POST /asset/character/create")
         if not (s.get("soundEffect") or "").strip():
             add("P2", no, "soundEffect", "声音为空，短剧一半质感来自声音", "填具体声源（雨打铁皮棚、远处车声）")
         if not (s.get("h3VideoPrompt") or s.get("msrVideoPrompt") or "").strip():
             add("P2", no, "prompt", "还没有视频提示词", "生成提示词后再进视频生成")
+
+    # ---------- P2：同场景交接链（openingState ← closingState） ----------
+    # 单镜优化的产出：上一镜 closingState 应等于本镜 openingState（同场景）。
+    # 字段未生成（没跑过单镜优化）不算错，只提示链上有断点。
+    for i in range(1, len(shots)):
+        a, b = shots[i - 1], shots[i]
+        if not (a.get("location") or "").strip() or a.get("location") != b.get("location"):
+            continue  # 跨场景不查
+        a_close = (a.get("closingState") or "").strip()
+        b_open = (b.get("openingState") or "").strip()
+        if a_close and b_open:
+            # 都有值：报明显矛盾由 agent 人工核对（语义比对做不了，这里不自动判矛盾）
+            pass
+        elif a_close and not b_open:
+            add("P2", b.get("shotNumber") or i + 1, "openingState",
+                "上一镜有收尾状态但本镜缺起始状态 —— 交接链断点",
+                "重跑本镜的单镜头优化（optimize-shots）补齐 openingState")
+        elif not a_close and b_open:
+            add("P2", a.get("shotNumber") or i, "closingState",
+                "本镜有起始状态但上一镜缺收尾状态 —— 交接链断点",
+                "重跑上一镜的单镜头优化（optimize-shots）补齐 closingState")
+
+    # ---------- P1：同场景人物在场连续性 ----------
+    # 同场景相邻镜 A→B：B 的 characters 与最近一个非特写基准镜相比凭空少人 = 跳镜穿帮。
+    # 特写/近镜天然只拍局部，不作基准也不对它报警（P2 提醒确认构图意图）；
+    # 全景/中景等减人必须在 description 里有出画交代。
+    CLOSEUP_KEYS = ("特写", "近景")
+
+    def _explained(name, desc):
+        # 名字出现在描述里且附近有去向词 → 已交代
+        if name not in desc:
+            return False
+        pos = desc.find(name)
+        window = desc[max(0, pos - 12): pos + len(name) + 16]
+        return any(w in window for w in ("出画", "离开", "退下", "退到", "走远", "退出", "离场"))
+
+    anchor = None  # 最近一个非特写/近景镜（含其 characters）
+    for i, s in enumerate(shots):
+        loc = (s.get("location") or "").strip()
+        stype = (s.get("shotType") or "").strip()
+        is_closeup = any(k in stype for k in CLOSEUP_KEYS)
+        if anchor is not None and loc and loc == anchor["loc"]:
+            chars_a = anchor["chars"]
+            chars_b = set(s.get("characters") or [])
+            dropped = chars_a - chars_b
+            if dropped:
+                desc_b = s.get("description") or ""
+                unexplained = {n for n in dropped if not _explained(n, desc_b)}
+                if unexplained:
+                    no_b = s.get("shotNumber") or i + 1
+                    if is_closeup:
+                        add("P2", no_b, "characters",
+                            "同场景基准镜 %d 人在场，本镜（%s）只剩 %d 人（少了「%s」）—— 只拍局部属正常，"
+                            "确认是有意构图" % (len(chars_a), stype or "?", len(chars_b), "、".join(sorted(unexplained))),
+                            "有意只拍局部则忽略；否则把人补回 characters")
+                    else:
+                        add("P1", no_b, "characters",
+                            "同场景基准镜 %d 人在场，本镜只有 %d 人且无出画交代 —— 跳镜穿帮（少了「%s」）"
+                            % (len(chars_a), len(chars_b), "、".join(sorted(unexplained))),
+                            "三选一：①把人补回 characters；②在 description 写明去向（X已出画/退下）；"
+                            "③剧情确需减人就插入一个离场/反应镜头过渡")
+        if not is_closeup and loc:
+            anchor = {"loc": loc, "chars": set(s.get("characters") or [])}
+        elif is_closeup and anchor is not None and loc == anchor["loc"]:
+            pass  # 特写镜不刷新基准
+        elif not loc:
+            anchor = None  # 无场景信息，基准失效
 
     # ---------- 全局节奏 ----------
     # 注意：连续同景别本身不是错——长对话、正反打、长镜头都会在一个景别里待很久。

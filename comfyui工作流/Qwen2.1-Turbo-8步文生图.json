@@ -1,0 +1,1002 @@
+{
+  "id": "15e48c07-15b5-4475-86e3-b820b6890ad1",
+  "revision": 0,
+  "last_node_id": 528,
+  "last_link_id": 858,
+  "nodes": [
+    {
+      "id": 479,
+      "type": "SaveImage",
+      "pos": [
+        14561.252715215178,
+        2453.5312984342395
+      ],
+      "size": [
+        397.4037651007134,
+        727.35878179152
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 797
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.37.0"
+      },
+      "widgets_values": [
+        "QW21-%date:yyyyMMddhhmmss%"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "QW21-%date:yyyyMMddhhmmss%"
+      }
+    },
+    {
+      "id": 481,
+      "type": "VAEDecode",
+      "pos": [
+        14425.776438475397,
+        2376.763128393659
+      ],
+      "size": [
+        140,
+        46
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 798
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 799
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            797
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0"
+      }
+    },
+    {
+      "id": 482,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        14743.213525332747,
+        1840.6129830597688
+      ],
+      "size": [
+        246.32426022892096,
+        533.4976329101501
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 800
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 801
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 802
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 822
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 804
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            798
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "title": "Sampler Custom Advanced",
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0"
+      }
+    },
+    {
+      "id": 483,
+      "type": "KSamplerSelect",
+      "pos": [
+        14405.077944406337,
+        2200.9835725680327
+      ],
+      "size": [
+        285.52640373098166,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            802
+          ]
+        }
+      ],
+      "title": "KSampler Select (euler)",
+      "properties": {
+        "Node name for S&R": "KSamplerSelect",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0"
+      },
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      }
+    },
+    {
+      "id": 484,
+      "type": "RandomNoise",
+      "pos": [
+        14484.599545208046,
+        2020.9032603740384
+      ],
+      "size": [
+        253.69657953282422,
+        82
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise_seed",
+          "type": "INT",
+          "widget": {
+            "name": "noise_seed"
+          },
+          "link": 805
+        }
+      ],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            800
+          ]
+        }
+      ],
+      "title": "Random Noise",
+      "properties": {
+        "Node name for S&R": "RandomNoise",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0"
+      },
+      "widgets_values": [
+        748360784762391,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 748360784762391,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 485,
+      "type": "CFGGuider",
+      "pos": [
+        14404.326045232712,
+        2059.741721205132
+      ],
+      "size": [
+        285.90244278154114,
+        98
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 806
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 807
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 808
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            801
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CFGGuider",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0"
+      },
+      "widgets_values": [
+        1
+      ],
+      "widgets_values_named": {
+        "cfg": 1
+      }
+    },
+    {
+      "id": 489,
+      "type": "ManualSigmas",
+      "pos": [
+        14426.800536371738,
+        2313.3426029540724
+      ],
+      "size": [
+        418.9732421875,
+        58
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            822
+          ]
+        }
+      ],
+      "title": "Sigmas (Qwen2.1-Turbo 8step)",
+      "properties": {
+        "Node name for S&R": "ManualSigmas",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0"
+      },
+      "widgets_values": [
+        "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+      ],
+      "widgets_values_named": {
+        "sigmas": "1.0, 0.978453, 0.95418, 0.926626, 0.89508, 0.845148, 0.704534, 0.414568, 0"
+      }
+    },
+    {
+      "id": 490,
+      "type": "Seed (rgthree)",
+      "pos": [
+        14402.552244065984,
+        1840.8906594284686
+      ],
+      "size": [
+        290.97305771671734,
+        130
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "dir": 4,
+          "label": "随机种",
+          "name": "SEED",
+          "shape": 3,
+          "type": "INT",
+          "links": [
+            805
+          ]
+        }
+      ],
+      "properties": {
+        "randomMax": 1125899906842624,
+        "randomMin": 0,
+        "aux_id": "rgthree/rgthree-comfy",
+        "ver": "8ff50e4521881eca1fe26aec9615fc9362474931",
+        "cnr_id": "rgthree-comfy",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        -1,
+        "",
+        "",
+        ""
+      ],
+      "widgets_values_named": {
+        "seed": -1,
+        "🎲 Randomize Each Time": "",
+        "🎲 New Fixed Random": "",
+        "USE_LAST_SEED": ""
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 493,
+      "type": "TextEncodeQwenImage21",
+      "pos": [
+        14030.315244633824,
+        2142.4050726569326
+      ],
+      "size": [
+        314.3473524040249,
+        206
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 814
+        },
+        {
+          "name": "images.image_1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 820
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "widget": {
+            "name": "prompt"
+          },
+          "link": 858
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            807
+          ]
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            808
+          ]
+        },
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TextEncodeQwenImage21",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0"
+      },
+      "widgets_values": [
+        "",
+        "",
+        1024
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "negative_prompt": "",
+        "resolution": 1024
+      }
+    },
+    {
+      "id": 494,
+      "type": "UNETLoader",
+      "pos": [
+        13711.807962313858,
+        1833.6675831589134
+      ],
+      "size": [
+        631.9039781568001,
+        94.19247135762316
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            816
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0",
+        "models": [
+          {
+            "name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors",
+            "directory": "diffusion_models"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "qwen_image_2.1_turbo_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 495,
+      "type": "CLIPLoader",
+      "pos": [
+        13714.889813715705,
+        1977.2749877879285
+      ],
+      "size": [
+        300.71669744614474,
+        106
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            814
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0",
+        "models": [
+          {
+            "name": "qwen3vl_8b_int8_convrot.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+            "directory": "text_encoders"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "qwen_image",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 496,
+      "type": "VAELoader",
+      "pos": [
+        14042.997034955864,
+        1983.7813576408623
+      ],
+      "size": [
+        302.92009084109304,
+        58
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            799,
+            820
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0",
+        "models": [
+          {
+            "name": "qwen_image_2.1_vae_bf16.safetensors",
+            "url": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors",
+            "directory": "vae"
+          }
+        ]
+      },
+      "widgets_values": [
+        "qwen_image_2.1_vae_bf16.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 497,
+      "type": "QwenImage21Cache",
+      "pos": [
+        14096.659365532527,
+        2099.710669503969
+      ],
+      "size": [
+        270,
+        90
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 816
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            806
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "QwenImage21Cache",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0"
+      },
+      "widgets_values": [
+        "auto",
+        "default"
+      ],
+      "widgets_values_named": {
+        "device": "auto",
+        "dtype": "default"
+      }
+    },
+    {
+      "id": 498,
+      "type": "ResolutionSelector",
+      "pos": [
+        13721.729146132086,
+        2191.352797030708
+      ],
+      "size": [
+        279.1269148035949,
+        150
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "showAdvanced": false,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            818
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            819
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ResolutionSelector",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0"
+      },
+      "widgets_values": [
+        "3:4 (Portrait Standard)",
+        2,
+        32
+      ],
+      "widgets_values_named": {
+        "aspect_ratio": "3:4 (Portrait Standard)",
+        "megapixels": 2,
+        "multiple": 32
+      },
+      "color": "#233",
+      "bgcolor": "#355"
+    },
+    {
+      "id": 500,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        13727.692153352493,
+        2523.858975351542
+      ],
+      "size": [
+        547.8821993227999,
+        343.44309860038277
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            858
+          ]
+        }
+      ],
+      "title": "这里写提示词",
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline",
+        "cnr_id": "comfy-core",
+        "ver": "0.16.3",
+        "enableTabs": false,
+        "tabWidth": 65,
+        "tabXOffset": 10,
+        "hasSecondTab": false,
+        "secondTabText": "Send Back",
+        "secondTabOffset": 80,
+        "secondTabWidth": 65,
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.7",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "full body, full-length standing portrait, head-to-toe, complete outfit including shoes, standing on the ground, one single young Chinese woman, minor consort of the Shang dynasty king, beautiful delicate face, sharp refined facial features, exquisite traditional Chinese makeup, graceful slender figure, tall elaborate high bun hairstyle decorated with fresh flowers, golden buyao hairpins and pearl hair ornaments dangling, ornate colorful Chinese palace robe of Shang dynasty style, layered silk and brocade fabric with rich woven patterns, sheer flowing gauze shawl draped over shoulders, colorful silk ribbons tied at the waist, intricate embroidery, refined accessories and jeweled belt, subtle ornate waist sash, calm obedient restrained expression, gentle submissive demeanor, mythic xianxia Chinese fantasy aesthetic, ancient classical elegance, ethereal immortal aura, realistic fabric texture, detailed silk brocade and gauze material, realistic skin texture, pure white background, clean studio backdrop, no props, no gradient, even soft studio lighting, soft key light, subtle rim light outlining silhouette, cinematic character poster quality, 8K ultra detailed, photorealistic, vertical composition, character occupies 80 percent of frame height"
+      ],
+      "widgets_values_named": {
+        "value": "full body, full-length standing portrait, head-to-toe, complete outfit including shoes, standing on the ground, one single young Chinese woman, minor consort of the Shang dynasty king, beautiful delicate face, sharp refined facial features, exquisite traditional Chinese makeup, graceful slender figure, tall elaborate high bun hairstyle decorated with fresh flowers, golden buyao hairpins and pearl hair ornaments dangling, ornate colorful Chinese palace robe of Shang dynasty style, layered silk and brocade fabric with rich woven patterns, sheer flowing gauze shawl draped over shoulders, colorful silk ribbons tied at the waist, intricate embroidery, refined accessories and jeweled belt, subtle ornate waist sash, calm obedient restrained expression, gentle submissive demeanor, mythic xianxia Chinese fantasy aesthetic, ancient classical elegance, ethereal immortal aura, realistic fabric texture, detailed silk brocade and gauze material, realistic skin texture, pure white background, clean studio backdrop, no props, no gradient, even soft studio lighting, soft key light, subtle rim light outlining silhouette, cinematic character poster quality, 8K ultra detailed, photorealistic, vertical composition, character occupies 80 percent of frame height"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 502,
+      "type": "EmptyLatentImage",
+      "pos": [
+        13786.613177958807,
+        2143.235384098474
+      ],
+      "size": [
+        300,
+        120
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 818
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 819
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            804
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage",
+        "cnr_id": "comfy-core",
+        "ver": "0.43.0"
+      },
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    }
+  ],
+  "links": [
+    [
+      797,
+      481,
+      0,
+      479,
+      0,
+      "IMAGE"
+    ],
+    [
+      798,
+      482,
+      0,
+      481,
+      0,
+      "LATENT"
+    ],
+    [
+      799,
+      496,
+      0,
+      481,
+      1,
+      "VAE"
+    ],
+    [
+      800,
+      484,
+      0,
+      482,
+      0,
+      "NOISE"
+    ],
+    [
+      801,
+      485,
+      0,
+      482,
+      1,
+      "GUIDER"
+    ],
+    [
+      802,
+      483,
+      0,
+      482,
+      2,
+      "SAMPLER"
+    ],
+    [
+      804,
+      502,
+      0,
+      482,
+      4,
+      "LATENT"
+    ],
+    [
+      805,
+      490,
+      0,
+      484,
+      0,
+      "INT"
+    ],
+    [
+      806,
+      497,
+      0,
+      485,
+      0,
+      "MODEL"
+    ],
+    [
+      807,
+      493,
+      0,
+      485,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      808,
+      493,
+      1,
+      485,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      814,
+      495,
+      0,
+      493,
+      0,
+      "CLIP"
+    ],
+    [
+      816,
+      494,
+      0,
+      497,
+      0,
+      "MODEL"
+    ],
+    [
+      818,
+      498,
+      0,
+      502,
+      0,
+      "INT"
+    ],
+    [
+      819,
+      498,
+      1,
+      502,
+      1,
+      "INT"
+    ],
+    [
+      820,
+      496,
+      0,
+      493,
+      2,
+      "VAE"
+    ],
+    [
+      822,
+      489,
+      0,
+      482,
+      3,
+      "SIGMAS"
+    ],
+    [
+      858,
+      500,
+      0,
+      493,
+      3,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 26,
+      "title": "Qwen-image21-生图",
+      "bounding": [
+        13673.231239731926,
+        1746.8920149747491,
+        1357.7476110108228,
+        1501.3509810118958
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "links_added_by_ue": [],
+    "KKvideo_latentpreview": false,
+    "0246.VERSION": [
+      0,
+      0,
+      4
+    ],
+    "VHS_latentpreview": false,
+    "ds": {
+      "scale": 0.5559917313492949,
+      "offset": [
+        -12757.367139903303,
+        -1532.4022503005954
+      ]
+    },
+    "gradientNodeSettings": {},
+    "VHS_KeepIntermediate": true,
+    "ue_links": [],
+    "VHS_MetadataImage": true,
+    "KKvideo_latentpreviewrate": 0,
+    "pixaromaGroups": [],
+    "VHS_latentpreviewrate": 0,
+    "frontendVersion": "1.57.4"
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "484": 0,
+    "490": 0
+  }
+}
