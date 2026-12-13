@@ -2,7 +2,7 @@
 
 一套基于 AI 驱动的全流程视频创作系统，覆盖从小说创作、剧本生成、分镜设计到视频生成的全链路。采用前后端分离架构，后端基于 Spring Boot 3 + LangChain4j，前端基于 Vue 3 + Element Plus，整合 ComfyUI 实现本地 AI 图片和视频生成。
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-个人学习使用-red.svg)](#license)
 [![Java](https://img.shields.io/badge/java-17-orange.svg)](https://adoptium.net/)
 [![Vue](https://img.shields.io/badge/vue-3.4-green.svg)](https://vuejs.org/)
 [![Spring Boot](https://img.shields.io/badge/spring--boot-3.2.4-brightgreen.svg)](https://spring.io/projects/spring-boot)
@@ -321,4 +321,25 @@ AI 音乐创作、人声伴奏分离、语音转文字，看个人需求选择�
 
 ## License
 
-MIT License
+**仅限个人学习使用，禁止商用与倒卖**
+
+本项目仅供个人学习、研究和技术交流使用。使用前请阅读以下条款，使用本项目即视为同意全部条款。
+
+### 允许
+
+- 个人学习、研究、技术交流等非商业性使用
+- 阅读、修改源码用于个人学习
+- 在保留原作者署名与本协议的前提下，非商业性地分享修改后的版本
+
+### 禁止
+
+- **任何形式的商业使用**，包括但不限于：企业内部生产使用、对外提供收费服务（SaaS）、集成到收费产品或商业解决方案中
+- **倒卖、转售**本项目源码或基于本项目的衍生作品（含打包售卖、付费下载、收费代部署等）
+- 移除或篡改作者署名与本源代码中的版权声明
+- 将本项目用于任何违反当地法律法规的用途
+
+### 免责声明
+
+本项目按"现状"提供，不附带任何明示或暗示的担保。作者不对使用本项目所产生的任何直接或间接损失负责，包括但不限于数据丢失、生成内容侵权、模型输出违规等风险。使用者需自行承担全部使用风险与合规责任。
+
+如需商业授权，请先联系原作者获得书面许可。
