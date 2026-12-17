@@ -377,11 +377,13 @@ imagePrompt, imageUrl, referenceImageUrl, modelUrl, referenceCount, sortOrder`
 | PUT | `/storyboard/{projectId}/video-workflow/default` | `{workflow}` |
 | PUT | `/storyboard/{projectId}/shot/{idx}/video-workflow` | `{workflow}`（空串=跟随项目） |
 
-| 值 | 名称 | 适合 |
+| 值 | 名称 | 适合 / 说明 |
 |---|---|---|
 | `h3_r2v` | 官方参考图生视频 | 通用、单遍采样、最快 |
-| `h3_ercai` | 二采 | 对话/情绪/细节，画质最好、最慢 |
-| `h3_wuxi` | 武戏 | 动作/打斗 |
+| `h3_wenxi_v2` | 文戏v2 | **推荐（文戏/对白）**：SelfLift 渐进采样（低清先生成再自举高清）。优点：遵从提示词；缺点：速度中等，分辨率要选择 1.0 以上 |
+| `h3_wuxi_v2` | 武戏v2 | **推荐（动作/打斗）**：SelfLift 渐进采样 + 打斗 LoRA 组。优点：遵从提示词；缺点：速度中等，分辨率要选择 1.0 以上 |
+| `h3_ercai` | 二采（旧，不建议使用） | 已由文戏v2 取代。优点：速度快、画面清晰；缺点：不完全遵从提示词 |
+| `h3_wuxi` | 武戏 | 可用：速度快、画面清晰，但不完全遵从提示词（另有武戏v2 可选） |
 
 ### 分辨率档位 `megapixels`
 
