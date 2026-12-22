@@ -379,11 +379,13 @@ imagePrompt, imageUrl, referenceImageUrl, modelUrl, referenceCount, sortOrder`
 
 | 值 | 名称 | 适合 / 说明 |
 |---|---|---|
-| `h3_r2v` | 官方参考图生视频 | 通用、单遍采样、最快 |
-| `h3_wenxi_v2` | 文戏v2 | **推荐（文戏/对白）**：SelfLift 渐进采样（低清先生成再自举高清）。优点：遵从提示词；缺点：速度中等，分辨率要选择 1.0 以上 |
-| `h3_wuxi_v2` | 武戏v2 | **推荐（动作/打斗）**：SelfLift 渐进采样 + 打斗 LoRA 组。优点：遵从提示词；缺点：速度中等，分辨率要选择 1.0 以上 |
-| `h3_ercai` | 二采（旧，不建议使用） | 已由文戏v2 取代。优点：速度快、画面清晰；缺点：不完全遵从提示词 |
-| `h3_wuxi` | 武戏 | 可用：速度快、画面清晰，但不完全遵从提示词（另有武戏v2 可选） |
+| `h3_r2v` | 官方参考图生视频 | **本 skill 唯一使用的工作流**：抽卡/重出/补跑一律用 `h3_r2v`；通用、单遍采样、最快 |
+| `h3_wenxi_v2` | 文戏v2 | ❌ 禁止使用（仅供用户界面手动切换） |
+| `h3_wuxi_v2` | 武戏v2 | ❌ 禁止使用（仅供用户界面手动切换） |
+| `h3_ercai` | 二采（旧，不建议使用） | ❌ 禁止使用（仅供用户界面手动切换） |
+| `h3_wuxi` | 武戏 | ❌ 禁止使用（仅供用户界面手动切换） |
+
+> **工作流铁律**：skill 生成视频必须使用 `h3_r2v` 官方参考图生视频工作流，不得按镜头类型自行判断切换文戏v2/武戏v2 等其他工作流。开始生成前先 `GET /storyboard/{projectId}/video-workflow/options` 确认项目默认是 `h3_r2v`（不是就 `PUT .../video-workflow/default {"workflow":"h3_r2v"}`），并清掉分镜里非 `h3_r2v` 的镜头级覆盖（`PUT .../shot/{idx}/video-workflow {"workflow":""}`）。详见 `steps/09-生成视频.md`。
 
 ### 分辨率档位 `megapixels`
 
